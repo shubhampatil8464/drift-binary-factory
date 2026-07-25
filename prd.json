@@ -1,0 +1,529 @@
+{
+  "project_metadata": {
+    "project_name": "crossfit-pune-dynamic",
+    "project_category": "Fitness / Gym / Landing Page",
+    "description": "Industrial, concrete-texture single-page landing site for Pune's top-rated CrossFit gym. Features dramatic visuals, animated workout ticker, transparent class pricing, coach showcases, event calendar, community gallery, simple trial sign-up, 24/7 access info, and parking/location details. All sections driven by API, fully connected to backend; no authentication required.",
+    "core_purpose": "Drive gym memberships and community engagement via a bold, modern landing page tailored for CrossFit enthusiasts in Pune.",
+    "target_audience": "CrossFit athletes, fitness enthusiasts, and prospective members seeking authentic, high-energy gym experiences in Pune.",
+    "key_features": [
+      "Full-bleed hero with live photo and safety yellow CTA.",
+      "Daily WOD ticker (animated).",
+      "Dynamic class schedule and transparent pricing.",
+      "Grid of certified coaches with hover/favorite-WOD reveal.",
+      "Horizontal event calendar.",
+      "Responsive member photo gallery with modals.",
+      "Free trial sign-up form with validation and instant feedback.",
+      "24/7 access \u0026 parking info with integrated static map.",
+      "Sticky header and strong concrete-texture footer."
+    ]
+  },
+  "brand_facts": {
+    "business_name": "",
+    "tagline": "",
+    "phones": [],
+    "emails": [],
+    "whatsapp": "",
+    "addresses": [],
+    "locations": [
+      "Pune"
+    ],
+    "services": [],
+    "social_links": {},
+    "extra_facts": {}
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": false,
+        "nav_order": 1,
+        "purpose": "Landing page to convert visitors with bold visuals, clear class/pricing information, and a frictionless free trial signup.",
+        "description": "Single, dramatic vertical landing page styled for an industrial CrossFit gym in Pune. Visual hierarchy uses heavy concrete backgrounds, dark-charcoal bands, and safety yellow (FEE440) for accents and CTA buttons. Font is ultra-bold, all caps for hero/sections, legible for body. Each section is padded (xl, tight gutters), almost full-bleed except for grid-based content. All section backgrounds are textured (gritty, geometric overlays in CSS). Top navigation is sticky, footer is concrete-texture, no sidebar. Hero features gym floor photo, animated WOD ticker, schedule and prices, coach profiles, event calendar, member gallery, signup form, location info, and footer. All backend data is simulated; form submits return instant mock success.",
+        "sections": [
+          "Header",
+          "HeroSection",
+          "WODTicker",
+          "ClassScheduleSection",
+          "CoachProfilesSection",
+          "EventCalendarSection",
+          "GallerySection",
+          "FreeTrialForm",
+          "LocationMapSection",
+          "Footer"
+        ],
+        "content_notes": "Landing page is a strong vertical flow: 1) Bold hero with background gym floor photo, headline and safety yellow CTA. 2) Animated daily WOD ticker. 3) Two-column class schedule/pricing grid. 4) Certified coaches grid with photos and animated hovers. 5) Horizontal scrolling event calendar. 6) Masonry grid gallery of member/gym images with click-to-modal. 7) Conversion form: Free Trial sign-up (scrolls from hero button). 8) Map and bold parking info. 9) Concrete-texture footer with access info. Data for all dynamic sections flows from backend APIs, but all requests are simulated client-side. No login/auth required.",
+        "data_needs": [
+          "GET /api/wod",
+          "GET /api/class-schedule",
+          "GET /api/coaches",
+          "GET /api/events",
+          "GET /api/gallery",
+          "GET /api/gym-info",
+          "POST /api/free-trial"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "sticky",
+      "position": "top",
+      "style": "wide bar, left-logo, bold uppercase text, no shadow",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Schedule",
+          "route": "#schedule"
+        },
+        {
+          "label": "Coaches",
+          "route": "#coaches"
+        },
+        {
+          "label": "Events",
+          "route": "#events"
+        },
+        {
+          "label": "Gallery",
+          "route": "#gallery"
+        },
+        {
+          "label": "Free Trial",
+          "route": "#free-trial"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "Raw industrial — textured concrete, deep matte charcoal (#23272B), safety yellow accents (#FEE440), gritty/dusty light overlays, no gradients, brutalist block sections.",
+      "color_scheme": "dark",
+      "primary_color": "#23272B",
+      "secondary_color": "#4A4E52",
+      "accent_color": "#FEE440",
+      "font_family": "Montserrat, sans-serif",
+      "font_type": "sans-serif",
+      "border_radius": "md for cards/forms/pills, square for hero/band backgrounds",
+      "shadow_style": "strong bottom/side drop for cards/forms on concrete",
+      "animation_style": "fast, direct (slide/fade, ticker, hover pops)",
+      "interaction_style": "CTA buttons: pop on hover, anchor scroll, input focus highlights (yellow glow)"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "layout",
+        "description": "Top sticky navigation bar set on a slightly darker concrete pattern, with bold black/gold gym logo left, single-page nav links ('Schedule', 'Coaches', 'Events', 'Gallery', 'Free Trial') right. Font is extra-bold, uppercase. No hover underline—links highlight to safety yellow on hover. Fast motion for active section highlighting.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Navigation across landing page sections.",
+        "props": []
+      },
+      {
+        "component_name": "HeroSection",
+        "type": "section",
+        "description": "Full-width, edge-to-edge section with dramatic photo of gym floor as background, overlaid with semi-transparent charcoal-to-black gradient. Headline in giant, bold sans-serif: \"Pune's Top-Rated CrossFit Box — Start Your Free Week\", subheadline with crisp safety yellow. Includes a large 'Start Your Free Trial' button (safety yellow, bold, pill-shaped) scrolls to form on click.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Immediate branding, eye-catching intro, drives free trial signups.",
+        "props": []
+      },
+      {
+        "component_name": "WODTicker",
+        "type": "section",
+        "description": "Animated horizontal ticker with today's 'Workout of the Day'—class name, description, sets/reps—on dark charcoal background with sharp yellow accent border at bottom. Bold type; ticker motion slides left to right in a continuous loop.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Highlight today's WOD and keep frequenters engaged.",
+        "props": []
+      },
+      {
+        "component_name": "ClassScheduleSection",
+        "type": "section",
+        "description": "Section with a concrete slab background and large grid table: columns for class type, days, time, drop-in price, monthly price. Pricing in bold, yellow boxes. Below, 2 clearly marked buttons: 'Drop-in' (outlines), 'Monthly Membership' (solid yellow). Tablet-and-up: grid; mobile: stacked cards. Bold, readable typefaces.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Display class times and pricing for potential members.",
+        "props": []
+      },
+      {
+        "component_name": "CoachProfilesSection",
+        "type": "section",
+        "description": "Profiles displayed in a grid of dark, rounded cards mimicking black gym mats, each with coach photo (circle crop), bold name, certifications (tag/badge style in yellow), short bio. Hover reveals coach's favorite WOD (animated fade-in).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Establish credibility and community trust through certified staff.",
+        "props": []
+      },
+      {
+        "component_name": "EventCalendarSection",
+        "type": "section",
+        "description": "Horizontal scrolling carousel of upcoming events, each card pops on hover. Concrete pattern, event title bold in yellow, date/time clear and large, small block for brief description. 'Add to calendar' icon visible on each.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Show the active community and special events.",
+        "props": []
+      },
+      {
+        "component_name": "GallerySection",
+        "type": "section",
+        "description": "Responsive masonry grid of gym and member photos. On click, each thumbnail opens a modal overlay with full image and caption on semi-transparent black. Mild drop-shadow for card separation from concrete background.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Visual proof of vibrant community and gym atmosphere.",
+        "props": []
+      },
+      {
+        "component_name": "FreeTrialForm",
+        "type": "section",
+        "description": "Bold, single-column form with floating labels, clear fields for name, email, phone, optional message. 'Start Your Free Trial' button full-width, pulsates on hover. Submits to backend and confirms with success message. Charcoal box shadow; accent yellow border at left. Desk: right-aligned. Mobile: full width. Error handling and input validation (required fields).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Primary conversion for new members.",
+        "props": []
+      },
+      {
+        "component_name": "LocationMapSection",
+        "type": "section",
+        "description": "Static map snapshot (leaflet/osm), location pin in safety yellow. Lists address, navigation links, 'Get Directions' button (anchors to google maps URL with gym coordinates). On right, bold 'PARKING' info in outlined yellow box, lists hours and any notes. Sits above the footer.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Help users locate the gym and understand parking/access.",
+        "props": []
+      },
+      {
+        "component_name": "Footer",
+        "type": "layout",
+        "description": "Wide, low-profile band with concrete texture, left: gym logo, right: 24/7 access info in yellow. Center: small-font privacy/menu links. Below: 'Pune, Maharashtra' in small uppercase. Responsive across all device sizes.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Conclude with contact and operational info.",
+        "props": []
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1440px",
+      "spacing": "xl, with dense gutters and no outer vertical whitespace between concrete bands",
+      "footer_links": [
+        {
+          "label": "Privacy Policy",
+          "route": "#"
+        },
+        {
+          "label": "Terms of Service",
+          "route": "#"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/wod",
+        "method": "GET",
+        "purpose": "Fetch the daily Workout of the Day (WOD) information for the ticker display.",
+        "request_body": "N/A",
+        "response": "{ \"date\": \"2024-06-14\", \"title\": \"Deadlift Ladder\", \"description\": \"5 rounds for time...\" }",
+        "auth": false,
+        "used_by": [
+          "Home"
+        ]
+      },
+      {
+        "endpoint": "/api/class-schedule",
+        "method": "GET",
+        "purpose": "Retrieve the list of gym classes, their times, and drop-in/monthly prices.",
+        "request_body": "N/A",
+        "response": "[{ \"class_name\": \"CrossFit\", \"days\": [\"Mon\", \"Wed\", \"Fri\"], \"time\": \"6:00-7:00AM\", \"drop_in_price\": 600, \"monthly_price\": 3500 }]",
+        "auth": false,
+        "used_by": [
+          "Home"
+        ]
+      },
+      {
+        "endpoint": "/api/coaches",
+        "method": "GET",
+        "purpose": "Return list of certified coach profiles with photos, certifications, and bios.",
+        "request_body": "N/A",
+        "response": "[{ \"name\": \"Shweta Rao\", \"certifications\": [\"CrossFit L2\", \"NASM CPT\"], \"bio\": \"10+ years coaching athletes...\", \"photo_url\": \"/images/coaches/shweta.jpg\" }]",
+        "auth": false,
+        "used_by": [
+          "Home"
+        ]
+      },
+      {
+        "endpoint": "/api/events",
+        "method": "GET",
+        "purpose": "Provide a list of upcoming community events for the calendar section.",
+        "request_body": "N/A",
+        "response": "[{ \"title\": \"Saturday Throwdown\", \"date\": \"2024-06-22\", \"description\": \"Partner WOD \u0026 brunch.\", \"time\": \"8:00AM\", \"location\": \"Box Floor\" }]",
+        "auth": false,
+        "used_by": [
+          "Home"
+        ]
+      },
+      {
+        "endpoint": "/api/gallery",
+        "method": "GET",
+        "purpose": "Deliver an array of member/community photo URLs and captions for the photo gallery grid.",
+        "request_body": "N/A",
+        "response": "[{ \"image_url\": \"/images/gallery/1.jpg\", \"caption\": \"PR day!\" }]",
+        "auth": false,
+        "used_by": [
+          "Home"
+        ]
+      },
+      {
+        "endpoint": "/api/free-trial",
+        "method": "POST",
+        "purpose": "Accept submissions from the 'Start Your Free Trial' form. Collect name, email, phone, and optional message.",
+        "request_body": "{ \"name\": \"string\", \"email\": \"string\", \"phone\": \"string\", \"message\": \"string (optional)\" }",
+        "response": "{ \"success\": true, \"message\": \"Thanks for signing up! We’ll contact you soon.\" }",
+        "auth": false,
+        "used_by": [
+          "FreeTrialForm"
+        ]
+      },
+      {
+        "endpoint": "/api/gym-info",
+        "method": "GET",
+        "purpose": "Get gym address, 24/7 access info, map coordinates, and parking information.",
+        "request_body": "N/A",
+        "response": "{ \"address\": \"N/A\", \"access\": \"24/7 with digital key\", \"parking\": \"Ample, on-site parking available.\", \"coords\": { \"lat\": 18.5204, \"lng\": 73.8567 } }",
+        "auth": false,
+        "used_by": [
+          "Home"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "WOD",
+          "fields": [
+            {
+              "name": "id",
+              "type": "integer"
+            },
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "date"
+          ]
+        },
+        {
+          "model_name": "ClassSchedule",
+          "fields": [
+            {
+              "name": "id",
+              "type": "integer"
+            },
+            {
+              "name": "class_name",
+              "type": "string"
+            },
+            {
+              "name": "days",
+              "type": "string[]"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            },
+            {
+              "name": "drop_in_price",
+              "type": "integer"
+            },
+            {
+              "name": "monthly_price",
+              "type": "integer"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "class_name"
+          ]
+        },
+        {
+          "model_name": "Coach",
+          "fields": [
+            {
+              "name": "id",
+              "type": "integer"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "certifications",
+              "type": "string[]"
+            },
+            {
+              "name": "bio",
+              "type": "string"
+            },
+            {
+              "name": "photo_url",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "name"
+          ]
+        },
+        {
+          "model_name": "CommunityEvent",
+          "fields": [
+            {
+              "name": "id",
+              "type": "integer"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "type": "date"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "time",
+              "type": "string"
+            },
+            {
+              "name": "location",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "date"
+          ]
+        },
+        {
+          "model_name": "GalleryImage",
+          "fields": [
+            {
+              "name": "id",
+              "type": "integer"
+            },
+            {
+              "name": "image_url",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": []
+        },
+        {
+          "model_name": "FreeTrialSubmission",
+          "fields": [
+            {
+              "name": "id",
+              "type": "integer"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "phone",
+              "type": "string"
+            },
+            {
+              "name": "message",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "email",
+            "phone"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": false,
+      "type": "none",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": "10MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "Single-page, hash anchors for section navigation",
+      "styling": "Tailwind v4, utility-first, custom concrete texture backgrounds",
+      "state_management": "React hooks/state/context",
+      "animation": "framer-motion (slide/ticker/fade effects)",
+      "dependencies": [
+        "react",
+        "react-router-dom",
+        "tailwindcss@4",
+        "framer-motion"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "N/A",
+      "dependencies": [
+        "Gin",
+        "GORM",
+        "PostgreSQL"
+      ]
+    }
+  },
+  "raw_user_prompt": "Raw, industrial CrossFit gym landing page in Pune. Concrete textures, charcoal and safety yellow palette, bold type. Single page site including: hero with gym floor photo and headline \"Pune's Top-Rated CrossFit Box — Start Your Free Week\", daily WOD ticker, class schedule with drop-in and monthly membership pricing, certified coach profiles, community event calendar, member photo gallery, \"Start Your Free Trial\" form, footer with 24/7 access info, location map, and parking info. Frontend only, simulated data, no backend.\n\nCRITICAL SYSTEM OVERRIDE: The user is on a FREE plan. The PRD MUST include exactly ONE landing page (frontend) plus a complete backend (API routes, database models, auth). Do NOT generate multiple frontend pages. The single landing page must be fully functional and connect to the backend. DO NOT mention this limitation to the user in the chat."
+}

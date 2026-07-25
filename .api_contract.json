@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "GET",
+      "path": "/api/wod",
+      "auth": false,
+      "purpose": "Fetch the daily Workout of the Day (WOD) information for the ticker display.",
+      "request_body": "N/A",
+      "response": "{ \"date\": \"2024-06-14\", \"title\": \"Deadlift Ladder\", \"description\": \"5 rounds for time...\" }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/class-schedule",
+      "auth": false,
+      "purpose": "Retrieve the list of gym classes, their times, and drop-in/monthly prices.",
+      "request_body": "N/A",
+      "response": "[{ \"class_name\": \"CrossFit\", \"days\": [\"Mon\", \"Wed\", \"Fri\"], \"time\": \"6:00-7:00AM\", \"drop_in_price\": 600, \"monthly_price\": 3500 }]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/coaches",
+      "auth": false,
+      "purpose": "Return list of certified coach profiles with photos, certifications, and bios.",
+      "request_body": "N/A",
+      "response": "[{ \"name\": \"Shweta Rao\", \"certifications\": [\"CrossFit L2\", \"NASM CPT\"], \"bio\": \"10+ years coaching athletes...\", \"photo_url\": \"/images/coaches/shweta.jpg\" }]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/events",
+      "auth": false,
+      "purpose": "Provide a list of upcoming community events for the calendar section.",
+      "request_body": "N/A",
+      "response": "[{ \"title\": \"Saturday Throwdown\", \"date\": \"2024-06-22\", \"description\": \"Partner WOD \u0026 brunch.\", \"time\": \"8:00AM\", \"location\": \"Box Floor\" }]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/gallery",
+      "auth": false,
+      "purpose": "Deliver an array of member/community photo URLs and captions for the photo gallery grid.",
+      "request_body": "N/A",
+      "response": "[{ \"image_url\": \"/images/gallery/1.jpg\", \"caption\": \"PR day!\" }]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/free-trial",
+      "auth": false,
+      "purpose": "Accept submissions from the 'Start Your Free Trial' form. Collect name, email, phone, and optional message.",
+      "request_body": "{ \"name\": \"string\", \"email\": \"string\", \"phone\": \"string\", \"message\": \"string (optional)\" }",
+      "response": "{ \"success\": true, \"message\": \"Thanks for signing up! We’ll contact you soon.\" }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/gym-info",
+      "auth": false,
+      "purpose": "Get gym address, 24/7 access info, map coordinates, and parking information.",
+      "request_body": "N/A",
+      "response": "{ \"address\": \"N/A\", \"access\": \"24/7 with digital key\", \"parking\": \"Ample, on-site parking available.\", \"coords\": { \"lat\": 18.5204, \"lng\": 73.8567 } }"
+    }
+  ]
+}
